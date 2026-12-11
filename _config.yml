@@ -1,0 +1,10 @@
+# Configuración del sitio (GitHub Pages / Jekyll). Normalmente no necesitas tocar este archivo.
+title: Púrpura Marketing
+lang: es-PE
+timezone: America/Lima
+markdown: kramdown
+exclude:
+  - LEEME.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock

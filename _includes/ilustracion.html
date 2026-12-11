@@ -1,0 +1,78 @@
+{%- case include.tipo -%}
+{%- when 'marca' -%}
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="400" height="300" fill="#fbf8fe"/>
+  <rect x="40" y="50" width="150" height="200" rx="18" fill="url(#gDeep)"/>
+  <use href="#i-tooth" x="78" y="105" width="74" height="74" color="#d99bf7"/>
+  <circle cx="250" cy="90" r="34" fill="#8b2cf5"/>
+  <circle cx="330" cy="90" r="34" fill="#d99bf7"/>
+  <rect x="216" y="150" width="148" height="18" rx="9" fill="#14072a"/>
+  <rect x="216" y="180" width="110" height="12" rx="6" fill="#ead2fb"/>
+  <rect x="216" y="204" width="130" height="12" rx="6" fill="#ead2fb"/>
+</svg>
+{%- when 'redes' -%}
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="400" height="300" fill="url(#gDeep)"/>
+  <circle cx="320" cy="60" r="120" fill="#a855f7" opacity=".45"/>
+  <rect x="140" y="40" width="120" height="230" rx="22" fill="#fff"/>
+  <rect x="152" y="70" width="96" height="96" rx="12" fill="url(#gBrand)"/>
+  <rect x="152" y="178" width="70" height="7" rx="3.5" fill="#ead2fb"/>
+  <rect x="152" y="192" width="50" height="7" rx="3.5" fill="#f4eafd"/>
+  <rect x="152" y="214" width="96" height="36" rx="10" fill="#14072a"/>
+  <use href="#s-social" x="180" y="98" width="40" height="40" color="#fff" stroke-width="1.8"/>
+</svg>
+{%- when 'foto' -%}
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="400" height="300" fill="#f4eafd"/>
+  <circle cx="330" cy="50" r="120" fill="#d99bf7" opacity=".45"/>
+  <rect x="150" y="66" width="80" height="34" rx="10" fill="#5b14b8"/>
+  <rect x="80" y="88" width="240" height="152" rx="24" fill="url(#gDeep)"/>
+  <circle cx="200" cy="164" r="52" fill="#fff"/>
+  <circle cx="200" cy="164" r="38" fill="url(#gBrand)"/>
+  <circle cx="200" cy="164" r="15" fill="#14072a"/>
+  <circle cx="188" cy="152" r="6" fill="#fff" opacity=".85"/>
+  <rect x="272" y="106" width="28" height="12" rx="6" fill="#d99bf7"/>
+</svg>
+{%- when 'busqueda' -%}
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="400" height="300" fill="#14072a"/>
+  <circle cx="200" cy="150" r="130" fill="#7b1fe8" opacity=".35"/>
+  <rect x="70" y="70" width="260" height="44" rx="22" fill="#fff"/>
+  <use href="#s-seo" x="86" y="80" width="24" height="24" color="#8b2cf5" stroke-width="2.2"/>
+  <rect x="120" y="87" width="140" height="10" rx="5" fill="#ead2fb"/>
+  <rect x="70" y="136" width="260" height="96" rx="16" fill="#220a42"/>
+  <g fill="#d99bf7"><path d="M98 160l4.4 9 9.9 1.4-7.2 7 1.7 9.8-8.8-4.6-8.8 4.6 1.7-9.8-7.2-7 9.9-1.4z"/><path d="M134 160l4.4 9 9.9 1.4-7.2 7 1.7 9.8-8.8-4.6-8.8 4.6 1.7-9.8-7.2-7 9.9-1.4z"/><path d="M170 160l4.4 9 9.9 1.4-7.2 7 1.7 9.8-8.8-4.6-8.8 4.6 1.7-9.8-7.2-7 9.9-1.4z"/><path d="M206 160l4.4 9 9.9 1.4-7.2 7 1.7 9.8-8.8-4.6-8.8 4.6 1.7-9.8-7.2-7 9.9-1.4z"/><path d="M242 160l4.4 9 9.9 1.4-7.2 7 1.7 9.8-8.8-4.6-8.8 4.6 1.7-9.8-7.2-7 9.9-1.4z"/></g>
+  <rect x="90" y="202" width="200" height="10" rx="5" fill="#5b14b8"/>
+</svg>
+{%- when 'resultados' -%}
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="400" height="300" fill="#f4eafd"/>
+  <circle cx="80" cy="250" r="140" fill="#d99bf7" opacity=".5"/>
+  <rect x="70" y="60" width="260" height="180" rx="20" fill="#fff"/>
+  <path d="M100 200l50-40 40 20 50-60 60 30" fill="none" stroke="url(#gBrand)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="100" y="84" width="80" height="10" rx="5" fill="#ead2fb"/>
+  <circle cx="300" cy="96" r="18" fill="#8b2cf5"/>
+  <use href="#s-ads" x="289" y="85" width="22" height="22" color="#fff" stroke-width="2"/>
+</svg>
+{%- when 'web' -%}
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="400" height="300" fill="url(#gBrand)"/>
+  <rect x="50" y="50" width="300" height="200" rx="16" fill="#14072a"/>
+  <rect x="50" y="50" width="300" height="28" rx="14" fill="#220a42"/>
+  <circle cx="70" cy="64" r="5" fill="#d99bf7"/><circle cx="86" cy="64" r="5" fill="#a855f7"/><circle cx="102" cy="64" r="5" fill="#8b2cf5"/>
+  <rect x="72" y="100" width="120" height="14" rx="7" fill="#fff"/>
+  <rect x="72" y="124" width="90" height="10" rx="5" fill="#ead2fb" opacity=".6"/>
+  <rect x="72" y="150" width="80" height="26" rx="13" fill="url(#gBrand)"/>
+  <rect x="220" y="96" width="110" height="130" rx="12" fill="#5b14b8"/>
+  <use href="#s-web" x="250" y="136" width="50" height="50" color="#fff" stroke-width="1.6"/>
+</svg>
+{%- else -%}
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="400" height="300" fill="url(#gDeep)"/>
+  <rect x="60" y="60" width="90" height="170" rx="16" fill="#a855f7"/>
+  <rect x="160" y="40" width="90" height="190" rx="16" fill="#fff"/>
+  <rect x="260" y="70" width="90" height="160" rx="16" fill="#d99bf7"/>
+  <circle cx="205" cy="135" r="26" fill="url(#gBrand)"/>
+  <path d="M198 123l18 12-18 12z" fill="#fff"/>
+</svg>
+{%- endcase -%}

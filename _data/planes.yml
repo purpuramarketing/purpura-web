@@ -1,0 +1,45 @@
+titulo: Nuestros planes
+subtitulo: "Planes mensuales de contenido en video para odontólogos y clínicas dentales."
+precio_desde: "Desde S/ 500 al mes"
+nota: "Todos los planes incluyen guion profesional e iluminación. Te enviamos una propuesta según tu especialidad y tus objetivos."
+boton: Quiero este plan
+lista:
+  - nombre: Plan Básico
+    descripcion: "Para empezar a publicar con constancia y buena calidad."
+    precio: ""
+    etiqueta: ""
+    destacado: false
+    incluye:
+      - 4 videos con guion profesional e iluminación incluida
+      - Estrategia de contenido personalizada
+      - Análisis breve de resultados
+      - Foto de portada para Reels o TikToks
+      - 1 visita al mes para grabación o coordinaciones de marketing
+  - nombre: Plan Proactivo
+    descripcion: "Para crecer con más videos, sesión de fotos e historias cada semana."
+    precio: ""
+    etiqueta: Recomendado
+    destacado: true
+    incluye:
+      - 6 videos con guion profesional e iluminación incluida
+      - Estrategia de contenido personalizada
+      - Calendario de contenido mensual
+      - Análisis de resultados
+      - Foto de portada para Reels o TikToks
+      - 2 visitas al mes para grabación o coordinaciones de marketing
+      - "1 sesión de fotos profesional al mes (pack de 6 fotos seleccionadas)"
+      - 2 historias por semana
+  - nombre: Plan Púrpura
+    descripcion: "Para tener presencia diaria y revisar los resultados juntos cada mes."
+    precio: ""
+    etiqueta: ""
+    destacado: false
+    incluye:
+      - 9 videos con guion profesional e iluminación incluida
+      - Estrategia de contenido personalizada
+      - Calendario de contenido mensual
+      - Reunión mensual para revisar el análisis de resultados
+      - Foto de portada para Reels o TikToks
+      - 2 visitas al mes para grabación o coordinaciones de marketing
+      - "1 sesión de fotos profesional al mes (pack de 10 fotos seleccionadas)"
+      - 1 historia diaria de lunes a viernes

@@ -1,0 +1,489 @@
+---
+layout: null
+---
+{%- comment -%}
+  PÁGINA PRINCIPAL DE PÚRPURA MARKETING
+  Los textos NO se editan aquí: se editan en el panel (Pages CMS) o en los archivos de la carpeta _data.
+  Este archivo solo contiene el diseño.
+{%- endcomment -%}
+{%- assign g = site.data.general -%}
+{%- assign ini = site.data.inicio -%}
+{%- assign nos = site.data.nosotros -%}
+{%- assign planes = site.data.planes -%}
+{%- assign proy = site.data.proyectos -%}
+{%- assign plat = site.data.plataformas -%}
+{%- assign proc = site.data.proceso -%}
+{%- assign cont = site.data.contacto -%}
+{%- capture wa_link -%}https://wa.me/{{ g.whatsapp }}?text={{ g.whatsapp_mensaje | url_encode | replace: '+', '%20' }}{%- endcapture -%}
+{%- assign og_img = g.seo.imagen_compartir | default: '/images/og-image.jpg' -%}
+{%- assign og_first = og_img | slice: 0 -%}
+{%- if og_first != '/' -%}{%- assign og_img = og_img | prepend: '/' -%}{%- endif -%}
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ g.seo.titulo | escape }}</title>
+  <meta name="description" content="{{ g.seo.descripcion | escape }}">
+  <link rel="canonical" href="{{ g.dominio }}/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:site_name" content="{{ g.nombre | escape }}">
+  <meta property="og:title" content="{{ g.seo.titulo | escape }}">
+  <meta property="og:description" content="{{ g.seo.descripcion | escape }}">
+  <meta property="og:url" content="{{ g.dominio }}/">
+  <meta property="og:image" content="{{ g.dominio }}{{ og_img }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#14072a">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css?v=1">
+  <script>document.documentElement.classList.add("js");</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": {{ g.nombre | jsonify }},
+    "url": "{{ g.dominio }}/",
+    "logo": "{{ g.dominio }}/images/logo-purpura.png",
+    "image": "{{ g.dominio }}{{ og_img }}",
+    "description": {{ g.seo.descripcion | jsonify }},
+    "email": {{ g.email | jsonify }},
+    "telephone": "+{{ g.whatsapp }}",
+    "priceRange": {{ planes.precio_desde | jsonify }},
+    "address": { "@type": "PostalAddress", "addressLocality": "Lima", "addressCountry": "PE" },
+    "areaServed": { "@type": "City", "name": "Lima" },
+    "sameAs": [{%- assign primero = true -%}{%- for r in g.redes -%}{%- if r[1] and r[1] != "" -%}{%- unless primero -%}, {% endunless -%}{{ r[1] | jsonify }}{%- assign primero = false -%}{%- endif -%}{%- endfor -%}]
+  }
+  </script>
+
+  {%- if g.analitica.google_analytics_id and g.analitica.google_analytics_id != "" %}
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ g.analitica.google_analytics_id | strip }}"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","{{ g.analitica.google_analytics_id | strip }}");</script>
+  {%- endif %}
+  {%- if g.analitica.meta_pixel_id and g.analitica.meta_pixel_id != "" %}
+  <!-- Meta Pixel -->
+  <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init","{{ g.analitica.meta_pixel_id | strip }}");fbq("track","PageView");</script>
+  {%- endif %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  {% include iconos.html %}
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <nav class="nav nav--left" aria-label="Principal izquierda">
+        <a href="#nosotros">Nosotros</a>
+        <a href="#planes">Planes</a>
+      </nav>
+
+      <a href="#inicio" class="logo" aria-label="{{ g.nombre | escape }} - Inicio">
+        <img class="logo--white" src="images/logo-purpura.png" width="782" height="236" alt="{{ g.nombre | escape }}">
+        <img class="logo--color" src="images/logo-purpura.png" width="782" height="236" alt="" aria-hidden="true">
+      </a>
+
+      <nav class="nav nav--right" aria-label="Principal derecha">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="#nosotros">Nosotros</a>
+    <a href="#planes">Planes</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#proceso">Cómo trabajamos</a>
+    <a href="#contacto">Contacto</a>
+    <a href="{{ wa_link }}" class="btn btn--wa" target="_blank" rel="noopener" data-wa><svg aria-hidden="true"><use href="#i-wa"/></svg> Escríbenos por WhatsApp</a>
+  </div>
+
+  <main id="main">
+    <!-- ===================== INICIO ===================== -->
+    <section class="hero" id="inicio">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="blob blob--1"></div>
+        <div class="blob blob--2"></div>
+        <div class="blob blob--3"></div>
+        <div class="hero__ring hero__ring--1"></div>
+        <div class="hero__ring hero__ring--2"></div>
+        <img class="hero__iso" src="images/isotipo-purpura.png" width="278" height="325" alt="">
+        <div class="hero__grain"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero__content">
+          <span class="hero__eyebrow">{{ ini.etiqueta | escape }}</span>
+          <h1 id="heroTitle">{{ ini.titulo | escape }} <span class="text-grad">{{ ini.titulo_destacado | escape }}</span></h1>
+          <p class="hero__lead">{{ ini.descripcion | escape }}</p>
+          <div class="hero__ctas">
+            <a href="#contacto" class="btn btn--primary">{{ ini.boton_principal | escape }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a href="#planes" class="btn btn--ghost">{{ ini.boton_secundario | escape }}</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="#nosotros" class="hero__scroll" aria-label="Ir a la sección Nosotros"><i></i>Desliza</a>
+      <button class="hero__toggle" id="heroToggle" aria-label="Pausar animación de fondo" aria-pressed="false">
+        <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+      </button>
+    </section>
+
+    <!-- ===================== NOSOTROS ===================== -->
+    <section class="about" id="nosotros">
+      <div class="container about__grid">
+        <div class="about__art reveal" aria-hidden="true">
+          <svg viewBox="0 0 500 500">
+            <defs>
+              <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#5b14b8" flood-opacity=".28"/></filter>
+            </defs>
+            <circle cx="250" cy="250" r="210" fill="#f4eafd"/>
+            <circle cx="250" cy="250" r="150" fill="none" stroke="#d99bf7" stroke-width="2" stroke-dasharray="6 10"/>
+            <g filter="url(#soft)">
+              <rect x="160" y="70" width="180" height="360" rx="32" fill="#14072a"/>
+              <rect x="172" y="84" width="156" height="332" rx="22" fill="#ffffff"/>
+              <rect x="226" y="92" width="48" height="8" rx="4" fill="#14072a"/>
+              <circle cx="196" cy="124" r="13" fill="url(#gBrand)"/>
+              <rect x="216" y="116" width="70" height="7" rx="3.5" fill="#ead2fb"/>
+              <rect x="216" y="128" width="44" height="6" rx="3" fill="#f4eafd"/>
+              <rect x="184" y="148" width="132" height="132" rx="16" fill="url(#gBrand)"/>
+              <use href="#i-tooth" x="214" y="178" width="72" height="72" color="#ffffff"/>
+              <circle cx="258" cy="171" r="3.5" fill="#ffffff"/><circle cx="270" cy="182" r="2.2" fill="#ffffff" opacity=".8"/>
+              <path d="M190 300c0-6 8-9 12-3 4-6 12-3 12 3 0 7-12 13-12 13s-12-6-12-13z" fill="#8b2cf5"/>
+              <rect x="224" y="298" width="60" height="7" rx="3.5" fill="#ead2fb"/>
+              <rect x="184" y="326" width="132" height="7" rx="3.5" fill="#f4eafd"/>
+              <rect x="184" y="340" width="96" height="7" rx="3.5" fill="#f4eafd"/>
+              <rect x="184" y="364" width="62" height="38" rx="10" fill="#f4eafd"/>
+              <rect x="254" y="364" width="62" height="38" rx="10" fill="#ead2fb"/>
+            </g>
+            <g class="floaty" filter="url(#soft)">
+              <rect x="300" y="110" width="170" height="110" rx="20" fill="#ffffff"/>
+              <rect x="318" y="128" width="56" height="8" rx="4" fill="#ead2fb"/>
+              <path d="M320 196l28-22 24 12 28-30 26 10 22-24" fill="none" stroke="url(#gBrand)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="448" cy="142" r="7" fill="#8b2cf5"/>
+            </g>
+            <g class="floaty floaty--2" filter="url(#soft)">
+              <rect x="34" y="290" width="150" height="96" rx="20" fill="#ffffff"/>
+              <rect x="52" y="310" width="48" height="48" rx="14" fill="url(#gBrand)"/>
+              <use href="#s-play" x="62" y="320" width="28" height="28" color="#ffffff" stroke-width="2"/>
+              <rect x="110" y="316" width="56" height="8" rx="4" fill="#ead2fb"/>
+              <rect x="110" y="332" width="40" height="7" rx="3.5" fill="#f4eafd"/>
+              <rect x="110" y="346" width="50" height="7" rx="3.5" fill="#f4eafd"/>
+            </g>
+            <g class="floaty floaty--3">
+              <circle cx="96" cy="150" r="34" fill="url(#gBrand)"/>
+              <path d="M82 150c0-7 9-10 14-3 5-7 14-4 14 3 0 9-14 16-14 16s-14-7-14-16z" fill="#ffffff"/>
+              <circle cx="410" cy="360" r="26" fill="#14072a"/>
+              <path d="M398 360l8 8 16-16" fill="none" stroke="#d99bf7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="about__text">
+          <p class="lead reveal">{{ nos.destacado | escape }}</p>
+          {%- for p in nos.parrafos %}
+          <p class="reveal" style="--d:{{ forloop.index | times: 100 }}ms">{{ p | escape }}</p>
+          {%- endfor %}
+          <p class="about__sign reveal" style="--d:400ms"><strong>{{ nos.firma_destacada | escape }}</strong> {{ nos.firma | escape }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PLANES ===================== -->
+    <section class="plans" id="planes">
+      <div class="container">
+        <h2 class="section-title reveal">
+          <svg class="deco" aria-hidden="true"><use href="#i-deco"/></svg>
+          {{ planes.titulo | escape }}
+          <svg class="deco deco--r" aria-hidden="true"><use href="#i-deco"/></svg>
+        </h2>
+        <p class="section-kicker reveal">{{ planes.subtitulo | escape }}</p>
+        {%- if planes.precio_desde and planes.precio_desde != "" %}
+        <p class="plans__from reveal"><span>{{ planes.precio_desde | escape }}</span></p>
+        {%- endif %}
+
+        <div class="plans__grid">
+          {%- for p in planes.lista %}
+          <article class="plan reveal{% if p.destacado %} plan--featured{% endif %}" style="--d:{{ forloop.index0 | times: 90 }}ms">
+            {%- if p.etiqueta and p.etiqueta != "" %}<span class="plan__badge">{{ p.etiqueta | escape }}</span>{% endif %}
+            <div class="plan__head">
+              <small>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</small>
+              <h3>{{ p.nombre | escape }}</h3>
+              <p>{{ p.descripcion | escape }}</p>
+              {%- if p.precio and p.precio != "" %}<p class="plan__price">{{ p.precio | escape }}</p>{% endif %}
+            </div>
+            <ul class="plan__list">
+              {%- for it in p.incluye %}
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>{{ it | escape }}</span></li>
+              {%- endfor %}
+            </ul>
+            <a href="#contacto" class="btn {% if p.destacado %}btn--light{% else %}btn--primary{% endif %}" data-plan="{{ p.nombre | escape }}">{{ planes.boton | escape }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+          {%- endfor %}
+        </div>
+        {%- if planes.nota and planes.nota != "" %}
+        <p class="plans__note reveal">{{ planes.nota | escape }}</p>
+        {%- endif %}
+      </div>
+    </section>
+
+    <!-- ===================== PROYECTOS ===================== -->
+    <section class="projects" id="proyectos">
+      <div class="container">
+        <div class="projects__head">
+          <h2 class="section-title reveal">
+            <svg class="deco" aria-hidden="true"><use href="#i-deco"/></svg>
+            {{ proy.titulo | escape }}
+            <svg class="deco deco--r" aria-hidden="true"><use href="#i-deco"/></svg>
+          </h2>
+          <p class="section-kicker reveal">{{ proy.subtitulo | escape }}</p>
+        </div>
+
+        <div class="carousel reveal">
+          <div class="carousel__track" id="projectsTrack" tabindex="0" role="region" aria-label="Carrusel de proyectos">
+            {%- for p in proy.lista %}
+            <article class="project">
+              <div class="project__img">
+                {%- if p.imagen and p.imagen != "" %}
+                <img src="{{ p.imagen | remove_first: '/' }}" alt="{{ p.titulo | escape }}" width="800" height="600" loading="lazy" decoding="async">
+                {%- else %}
+                {% include ilustracion.html tipo=p.ilustracion %}
+                {%- endif %}
+                {%- if p.etiqueta and p.etiqueta != "" %}<span class="project__tag">{{ p.etiqueta | escape }}</span>{% endif %}
+              </div>
+              <div class="project__body">
+                <h3>{{ p.titulo | escape }}</h3>
+                <p>{{ p.descripcion | escape }}</p>
+                <button class="project__more" type="button" data-cursor="Ver más">Ver más <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              </div>
+              <template class="project__detail">
+                <h3 id="modalTitle">{{ p.titulo | escape }}</h3>
+                {%- if p.intro and p.intro != "" %}<p>{{ p.intro | escape }}</p>{% endif %}
+                {%- if p.incluye.size > 0 %}
+                <p class="modal__label">¿Qué incluye?</p>
+                <ul>{% for it in p.incluye %}<li>{{ it | escape }}</li>{% endfor %}</ul>
+                {%- endif %}
+                <a href="#contacto" class="btn btn--primary" data-close data-plan="{{ p.plan | escape }}">Quiero algo así <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </template>
+            </article>
+            {%- endfor %}
+          </div>
+
+          <div class="carousel__nav">
+            <button class="round-btn" id="projPrev" type="button" aria-label="Proyecto anterior"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+            <button class="round-btn" id="projNext" type="button" aria-label="Proyecto siguiente"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PLATAFORMAS ===================== -->
+    <section class="platforms" id="plataformas">
+      <div class="container">
+        <h2 class="section-title reveal">
+          <svg class="deco" aria-hidden="true"><use href="#i-deco"/></svg>
+          {{ plat.titulo | escape }}
+          <svg class="deco deco--r" aria-hidden="true"><use href="#i-deco"/></svg>
+        </h2>
+      </div>
+      <div class="marquee" role="list" aria-label="Plataformas y formatos con los que trabajamos">
+        <div class="marquee__row">
+          {%- for c in plat.fila_1 %}<span class="chip" role="listitem">{{ c | escape }}</span>{% endfor -%}
+        </div>
+        <div class="marquee__row marquee__row--rev">
+          {%- for c in plat.fila_2 %}<span class="chip" role="listitem">{{ c | escape }}</span>{% endfor -%}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROCESO ===================== -->
+    <section class="process" id="proceso">
+      <svg class="process__waves" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 80 Q 180 10 360 80 T 720 80 T 1080 80 T 1440 80 T 1800 80" fill="none" stroke="#d99bf7" stroke-width="2"/>
+        <path d="M0 110 Q 180 40 360 110 T 720 110 T 1080 110 T 1440 110 T 1800 110" fill="none" stroke="#a855f7" stroke-width="2"/>
+        <path d="M0 140 Q 180 70 360 140 T 720 140 T 1080 140 T 1440 140 T 1800 140" fill="none" stroke="#8b2cf5" stroke-width="2"/>
+      </svg>
+      <div class="container process__grid">
+        <div class="process__intro reveal">
+          <h2>{{ proc.titulo | escape }} <span class="text-grad">{{ proc.titulo_destacado | escape }}</span></h2>
+          <p>{{ proc.descripcion | escape }}</p>
+          <a href="#contacto" class="btn btn--primary">{{ proc.boton | escape }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+
+        <div class="steps reveal" style="--d:150ms" id="steps" aria-roledescription="carrusel" aria-label="Etapas de trabajo">
+          <div class="steps__viewport" aria-live="polite">
+            {%- for s in proc.pasos %}
+            <article class="step{% if forloop.first %} is-active{% endif %}">
+              <div class="step__num text-grad">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</div>
+              <h3>{{ s.titulo | escape }}</h3>
+              <p>{{ s.texto | escape }}</p>
+            </article>
+            {%- endfor %}
+          </div>
+          <div class="steps__controls">
+            <div class="dots" id="stepDots" aria-label="Elegir etapa"></div>
+            <div class="steps__arrows">
+              <button class="round-btn" id="stepPrev" type="button" aria-label="Etapa anterior"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+              <button class="round-btn" id="stepNext" type="button" aria-label="Etapa siguiente"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACTO ===================== -->
+    <section class="contact" id="contacto">
+      <div class="container contact__grid">
+        <div class="contact__intro reveal" data-cursor-zone="¡Hablemos!">
+          <h2>{{ cont.pregunta | escape }}</h2>
+          <div class="talk" aria-hidden="true" id="talk">{{ cont.palabra_animada | escape }}</div>
+          <p class="contact__lead">{{ cont.texto | escape }}</p>
+          <div class="contact__direct">
+            {%- if g.whatsapp and g.whatsapp != "" %}
+            <a href="{{ wa_link }}" target="_blank" rel="noopener" data-wa><svg aria-hidden="true"><use href="#i-wa"/></svg><span>{{ g.whatsapp_visible | default: g.whatsapp | escape }}</span></a>
+            {%- endif %}
+            <a href="mailto:{{ g.email }}"><svg aria-hidden="true"><use href="#i-mail"/></svg><span>{{ g.email | escape }}</span></a>
+            {%- if g.redes.instagram and g.redes.instagram != "" %}
+            {%- assign ig_user = g.redes.instagram | split: 'instagram.com/' | last | remove: '/' %}
+            <a href="{{ g.redes.instagram }}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#r-ig"/></svg><span>@{{ ig_user | split: '?' | first | escape }}</span></a>
+            {%- endif %}
+          </div>
+        </div>
+
+        <form class="form reveal" id="contactForm" novalidate style="--d:100ms">
+          <div class="form__row">
+            <div class="field">
+              <label for="f-name">Nombre *</label>
+              <input id="f-name" name="nombre" type="text" autocomplete="name" required>
+              <span class="field__error">Escribe tu nombre.</span>
+            </div>
+            <div class="field">
+              <label for="f-clinic">Clínica o consultorio</label>
+              <input id="f-clinic" name="clinica" type="text" autocomplete="organization">
+            </div>
+          </div>
+          <div class="form__row">
+            <div class="field">
+              <label for="f-phone">WhatsApp *</label>
+              <input id="f-phone" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="9XX XXX XXX" required>
+              <span class="field__error">Escribe un número válido (solo dígitos, espacios o +).</span>
+            </div>
+            <div class="field">
+              <label for="f-email">Correo electrónico</label>
+              <input id="f-email" name="email" type="email" autocomplete="email">
+              <span class="field__error">Revisa tu correo.</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-plan">¿Qué plan te interesa? *</label>
+            <select id="f-plan" name="plan" required>
+              <option value="">Selecciona una opción</option>
+              {%- for p in planes.lista %}
+              <option>{{ p.nombre | escape }}</option>
+              {%- endfor %}
+              {%- for o in cont.opciones_extra %}
+              <option>{{ o | escape }}</option>
+              {%- endfor %}
+            </select>
+            <span class="field__error">Elige una opción.</span>
+          </div>
+          <div class="field">
+            <label for="f-msg">Cuéntanos sobre tu consulta</label>
+            <textarea id="f-msg" name="mensaje" placeholder="Tu especialidad, distrito y lo que te gustaría lograr en redes."></textarea>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="f-botcheck">No llenar este campo</label>
+            <input type="checkbox" id="f-botcheck" name="botcheck" tabindex="-1" autocomplete="off">
+          </div>
+          <label class="check" id="privacyCheck">
+            <input type="checkbox" id="f-privacy" name="privacidad">
+            <span>Acepto la <button type="button" data-open-privacy>Política de Privacidad</button> y el tratamiento de mis datos para ser contactado.</span>
+          </label>
+          <div class="form__actions">
+            <button type="submit" class="btn btn--primary" id="submitBtn"><span>Enviar mensaje</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            {%- if g.whatsapp and g.whatsapp != "" %}
+            <button type="button" class="btn btn--wa" id="waBtn"><svg aria-hidden="true"><use href="#i-wa"/></svg> Enviar por WhatsApp</button>
+            {%- endif %}
+          </div>
+          <div class="form__status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <a href="#inicio" class="footer__logo" aria-label="Volver al inicio"><img src="images/logo-purpura.png" width="782" height="236" alt="{{ g.nombre | escape }}" loading="lazy"></a>
+        <nav class="footer__nav" aria-label="Pie de página">
+          <a href="#nosotros">Nosotros</a>
+          <a href="#planes">Planes</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span id="year">{{ site.time | date: '%Y' }}</span> {{ g.nombre | escape }} · {{ g.ciudad | escape }}</span>
+        <span class="footer__contact">
+          <a href="mailto:{{ g.email }}">{{ g.email | escape }}</a>
+          {%- if g.whatsapp and g.whatsapp != "" %}<a href="{{ wa_link }}" target="_blank" rel="noopener" data-wa>{{ g.whatsapp_visible | default: g.whatsapp | escape }}</a>{% endif %}
+        </span>
+        <div class="socials">
+          {%- if g.redes.instagram and g.redes.instagram != "" %}<a href="{{ g.redes.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#r-ig"/></svg></a>{% endif %}
+          {%- if g.redes.facebook and g.redes.facebook != "" %}<a href="{{ g.redes.facebook }}" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true"><use href="#r-fb"/></svg></a>{% endif %}
+          {%- if g.redes.tiktok and g.redes.tiktok != "" %}<a href="{{ g.redes.tiktok }}" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#r-tt"/></svg></a>{% endif %}
+          {%- if g.redes.youtube and g.redes.youtube != "" %}<a href="{{ g.redes.youtube }}" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true"><use href="#r-yt"/></svg></a>{% endif %}
+          {%- if g.redes.linkedin and g.redes.linkedin != "" %}<a href="{{ g.redes.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#r-in"/></svg></a>{% endif %}
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  {%- if g.whatsapp and g.whatsapp != "" %}
+  <!-- Botón flotante de WhatsApp -->
+  <a class="wa-float" id="waFloat" href="{{ wa_link }}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" data-wa>
+    <svg aria-hidden="true"><use href="#i-wa"/></svg><span>¿Hablamos?</span>
+  </a>
+  {%- endif %}
+
+  <!-- ===================== MODAL ===================== -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" type="button" data-close aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <template id="privacyTpl">
+    <h3 id="modalTitle">Política de Privacidad</h3>
+    <div class="modal__rich">{{ cont.privacidad | markdownify }}</div>
+    <button class="btn btn--primary" type="button" data-close>Entendido</button>
+  </template>
+
+  <div class="cursor" aria-hidden="true"><span></span></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <script id="site-data" type="application/json">{
+    "email": {{ g.email | jsonify }},
+    "whatsapp": {{ g.whatsapp | jsonify }},
+    "waMensaje": {{ g.whatsapp_mensaje | jsonify }},
+    "web3formsKey": {{ g.formulario.web3forms_key | jsonify }},
+    "asunto": {{ g.formulario.asunto | jsonify }}
+  }</script>
+  <script src="assets/js/main.js?v=1" defer></script>
+</body>
+</html>

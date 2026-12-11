@@ -1,0 +1,78 @@
+titulo: Proyectos que hacemos
+subtitulo: "Así se ve el trabajo que hacemos con odontólogos y clínicas."
+lista:
+  - titulo: Videos educativos para especialistas
+    etiqueta: Video
+    descripcion: "Reels y TikToks donde el doctor explica sus tratamientos con claridad, sin actuaciones ni bailes."
+    imagen: ""
+    ilustracion: video
+    intro: "Convertimos tu conocimiento en videos cortos que generan confianza antes de la primera cita."
+    incluye:
+      - Ideas y guiones según tu especialidad
+      - Grabación con iluminación en tu consultorio
+      - Edición dinámica con subtítulos
+      - Portada para Reels o TikToks
+      - Publicación según el calendario
+    plan: Plan Proactivo
+  - titulo: Marca personal para odontólogos
+    etiqueta: Marca personal
+    descripcion: "Para doctores que quieren que los pacientes los elijan por su nombre y su forma de atender."
+    imagen: ""
+    ilustracion: marca
+    intro: "Mostramos quién eres como especialista, a tu ritmo y sin exponerte a contenido con el que no te sientes cómodo."
+    incluye:
+      - Definición de tu estilo y tono de comunicación
+      - Contenido que muestra tu esencia como especialista
+      - Grabaciones cortas, en el tiempo que tengas disponible
+      - Sesión de fotos profesional
+      - Análisis de resultados
+    plan: Marca personal (doctor/a)
+  - titulo: Estrategia y calendario mensual
+    etiqueta: Estrategia
+    descripcion: "Un plan claro de qué publicar, cuándo y para qué, alineado a los objetivos de tu consulta."
+    imagen: ""
+    ilustracion: redes
+    intro: "Partimos de tus números reales y fijamos metas contigo para los siguientes meses."
+    incluye:
+      - Auditoría inicial de todas tus redes
+      - Reunión para fijar metas
+      - Pilares de contenido para tu especialidad
+      - Calendario de contenido mensual
+      - Ajustes mes a mes
+    plan: Plan Proactivo
+  - titulo: Sesión de fotos profesional
+    etiqueta: Fotografía
+    descripcion: "Fotos reales de tu equipo, tu clínica y tus tratamientos para usar en redes y en Google."
+    imagen: ""
+    ilustracion: foto
+    intro: "Las fotos propias transmiten más confianza que cualquier imagen de banco."
+    incluye:
+      - Planificación de tomas
+      - Sesión en tu clínica o consultorio
+      - Pack de fotos seleccionadas y editadas
+      - Fotos listas para redes y para tu perfil de Google
+    plan: Plan Proactivo
+  - titulo: Reputación y reseñas en Google
+    etiqueta: Reputación
+    descripcion: "Más reseñas positivas para que te elijan cuando un paciente te busca en Google."
+    imagen: ""
+    ilustracion: busqueda
+    intro: "Ponemos una meta mensual de reseñas y la trabajamos junto con tu equipo de recepción."
+    incluye:
+      - Revisión de tu perfil de Google
+      - Meta mensual de reseñas
+      - Trabajo coordinado con tu recepción
+      - Seguimiento de tu reputación digital
+    plan: Plan Púrpura
+  - titulo: Análisis mensual de resultados
+    etiqueta: Resultados
+    descripcion: "Números claros cada mes: alcance, seguidores, reseñas y el contenido que mejor funciona."
+    imagen: ""
+    ilustracion: resultados
+    intro: "Te explicamos los resultados de forma sencilla para decidir juntos el siguiente paso."
+    incluye:
+      - Reporte de métricas fácil de entender
+      - Comparación con el mes anterior
+      - Videos con mejor desempeño
+      - Recomendaciones para el siguiente mes
+    plan: Plan Púrpura
