@@ -1,0 +1,303 @@
+# Configuración del panel de edición (Pages CMS · https://app.pagescms.org)
+# Define qué puedes editar desde el panel. No necesitas tocar este archivo.
+
+media:
+  input: images/subidas
+  output: /images/subidas
+  categories: [image]
+  rename: safe
+
+content:
+  - name: inicio
+    label: "1 · Inicio (portada)"
+    type: file
+    path: _data/inicio.yml
+    fields:
+      - name: etiqueta
+        label: Texto pequeño sobre el título
+        type: string
+      - name: titulo
+        label: Título principal
+        type: string
+        description: La primera parte del título, en blanco.
+      - name: titulo_destacado
+        label: Final del título (en degradado)
+        type: string
+      - name: descripcion
+        label: Descripción
+        type: text
+      - name: boton_principal
+        label: Texto del botón principal (lleva a Contacto)
+        type: string
+      - name: boton_secundario
+        label: Texto del botón secundario (lleva a Planes)
+        type: string
+
+  - name: nosotros
+    label: "2 · Nosotros"
+    type: file
+    path: _data/nosotros.yml
+    fields:
+      - name: destacado
+        label: Frase destacada (en morado)
+        type: text
+      - name: parrafos
+        label: Párrafos
+        type: text
+        list: true
+      - name: firma_destacada
+        label: Firma (parte en negrita)
+        type: string
+      - name: firma
+        label: Firma (resto de la frase)
+        type: string
+
+  - name: planes
+    label: "3 · Planes"
+    type: file
+    path: _data/planes.yml
+    fields:
+      - name: titulo
+        label: Título de la sección
+        type: string
+      - name: subtitulo
+        label: Subtítulo
+        type: text
+      - name: precio_desde
+        label: Precio "desde" (etiqueta sobre los planes)
+        type: string
+        description: Por ejemplo "Desde S/ 500 al mes". Déjalo vacío para ocultarlo.
+      - name: nota
+        label: Nota debajo de los planes
+        type: text
+      - name: boton
+        label: Texto del botón de cada plan
+        type: string
+      - name: lista
+        label: Planes
+        type: object
+        list: true
+        fields:
+          - name: nombre
+            label: Nombre del plan
+            type: string
+            required: true
+          - name: descripcion
+            label: Para quién es (frase corta)
+            type: text
+          - name: precio
+            label: Precio a mostrar
+            type: string
+            description: Opcional, por ejemplo "S/ 1 000 al mes". Déjalo vacío para no mostrar el precio de este plan.
+          - name: etiqueta
+            label: Etiqueta (por ejemplo "Recomendado")
+            type: string
+            description: Déjalo vacío para no mostrar etiqueta.
+          - name: destacado
+            label: Resaltar este plan
+            type: boolean
+          - name: incluye
+            label: Qué incluye
+            type: string
+            list: true
+
+  - name: proyectos
+    label: "4 · Proyectos"
+    type: file
+    path: _data/proyectos.yml
+    fields:
+      - name: titulo
+        label: Título de la sección
+        type: string
+      - name: subtitulo
+        label: Subtítulo
+        type: text
+      - name: lista
+        label: Proyectos
+        type: object
+        list: true
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+            required: true
+          - name: etiqueta
+            label: Etiqueta sobre la imagen
+            type: string
+          - name: descripcion
+            label: Descripción corta (tarjeta)
+            type: text
+          - name: imagen
+            label: Foto
+            type: image
+            description: Sube una foto horizontal (ideal 1200 x 900 px, JPG o WebP, menos de 400 KB). Si la dejas vacía se muestra la ilustración elegida abajo.
+            options:
+              extensions: [jpg, jpeg, png, webp]
+              maxsize: 2MB
+          - name: ilustracion
+            label: Ilustración (si no hay foto)
+            type: select
+            options:
+              values:
+                - { value: video, label: "Video / Reels" }
+                - { value: marca, label: "Marca personal" }
+                - { value: redes, label: "Redes sociales" }
+                - { value: foto, label: "Fotografía" }
+                - { value: busqueda, label: "Google / reseñas" }
+                - { value: resultados, label: "Resultados / métricas" }
+                - { value: web, label: "Página web" }
+          - name: intro
+            label: Introducción (ventana "Ver más")
+            type: text
+          - name: incluye
+            label: Qué incluye (ventana "Ver más")
+            type: string
+            list: true
+          - name: plan
+            label: Plan que se preselecciona en el formulario
+            type: string
+            description: Debe escribirse igual que el nombre del plan, por ejemplo "Plan Proactivo".
+
+  - name: plataformas
+    label: "5 · Plataformas (cinta en movimiento)"
+    type: file
+    path: _data/plataformas.yml
+    fields:
+      - name: titulo
+        label: Título de la sección
+        type: string
+      - name: fila_1
+        label: Primera fila
+        type: string
+        list: true
+      - name: fila_2
+        label: Segunda fila
+        type: string
+        list: true
+
+  - name: proceso
+    label: "6 · Cómo trabajamos"
+    type: file
+    path: _data/proceso.yml
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+      - name: titulo_destacado
+        label: Final del título (en degradado)
+        type: string
+      - name: descripcion
+        label: Descripción
+        type: text
+      - name: boton
+        label: Texto del botón
+        type: string
+      - name: pasos
+        label: Pasos
+        type: object
+        list: true
+        fields:
+          - name: titulo
+            label: Título del paso
+            type: string
+          - name: texto
+            label: Texto
+            type: text
+
+  - name: contacto
+    label: "7 · Contacto"
+    type: file
+    path: _data/contacto.yml
+    fields:
+      - name: pregunta
+        label: Título
+        type: string
+      - name: palabra_animada
+        label: Palabra animada grande
+        type: string
+      - name: texto
+        label: Texto
+        type: text
+      - name: opciones_extra
+        label: Opciones extra del selector (además de los planes)
+        type: string
+        list: true
+      - name: privacidad
+        label: Política de privacidad
+        type: text
+        description: Separa los párrafos con una línea en blanco. Para negrita escribe **así**.
+
+  - name: general
+    label: "8 · Datos de contacto, redes y SEO"
+    type: file
+    path: _data/general.yml
+    fields:
+      - name: nombre
+        label: Nombre de la agencia
+        type: string
+      - name: dominio
+        label: Dominio (con https://, sin barra al final)
+        type: string
+      - name: email
+        label: Correo de contacto
+        type: string
+      - name: whatsapp
+        label: Número de WhatsApp (con 51, solo números)
+        type: string
+        description: Ejemplo 51947225820
+        pattern:
+          regex: "^[0-9]{9,15}$"
+          message: Solo números, empezando con el código de país (51).
+      - name: whatsapp_visible
+        label: WhatsApp como se muestra en la web
+        type: string
+        description: Ejemplo +51 947 225 820
+      - name: whatsapp_mensaje
+        label: Mensaje inicial de WhatsApp
+        type: text
+      - name: ciudad
+        label: Ciudad
+        type: string
+      - name: redes
+        label: Redes sociales (deja vacía la que no uses)
+        type: object
+        fields:
+          - { name: instagram, label: Instagram, type: string }
+          - { name: facebook, label: Facebook, type: string }
+          - { name: tiktok, label: TikTok, type: string }
+          - { name: youtube, label: YouTube, type: string }
+          - { name: linkedin, label: LinkedIn, type: string }
+      - name: seo
+        label: Google y vista previa al compartir
+        type: object
+        fields:
+          - name: titulo
+            label: Título en Google (máx. 60-65 caracteres)
+            type: string
+          - name: descripcion
+            label: Descripción en Google (máx. 155-160 caracteres)
+            type: text
+          - name: imagen_compartir
+            label: Imagen al compartir en WhatsApp / redes (1200 x 630 px)
+            type: image
+      - name: formulario
+        label: Formulario de contacto
+        type: object
+        fields:
+          - name: web3forms_key
+            label: Clave de Web3Forms (Access Key)
+            type: string
+            description: La recibes gratis en web3forms.com. Sin clave, el formulario abre el correo del visitante.
+          - name: asunto
+            label: Asunto del correo que recibes
+            type: string
+      - name: analitica
+        label: Medición (opcional)
+        type: object
+        fields:
+          - name: google_analytics_id
+            label: ID de Google Analytics 4 (G-XXXXXXX)
+            type: string
+          - name: meta_pixel_id
+            label: ID del píxel de Meta (solo números)
+            type: string
