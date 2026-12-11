@@ -1,23 +1,21 @@
 nombre: Púrpura Marketing
-dominio: "https://purpuramarketing.com"
+dominio: https://purpuramarketing.com
 email: team@purpuramarketing.com
 whatsapp: "51947225820"
-whatsapp_visible: "+51 947 225 820"
-whatsapp_mensaje: "Hola Púrpura Marketing, quiero información sobre sus planes de contenido."
+whatsapp_visible: +51 947 225 820
+whatsapp_mensaje: Hola Púrpura Marketing, quiero información sobre sus planes de contenido.
 ciudad: Lima, Perú
 redes:
-  instagram: "https://www.instagram.com/purpura.mktg/"
-  facebook: "https://www.facebook.com/profile.php?id=61577375134527"
-  tiktok: ""
-  linkedin: ""
-  youtube: ""
+  instagram: https://www.instagram.com/purpura.mktg/
+  facebook: https://www.facebook.com/profile.php?id=61577375134527
 seo:
-  titulo: "Púrpura Marketing | Contenido en video para odontólogos y clínicas dentales en Lima"
-  descripcion: "Agencia de marketing especializada en odontólogos y clínicas dentales en Lima. Videos con guion e iluminación, estrategia de contenido, fotos profesionales y análisis de resultados. Planes desde S/ 500 al mes."
-  imagen_compartir: /images/og-image.jpg
+  titulo: >-
+    Púrpura Marketing | Contenido en video para odontólogos y clínicas dentales
+    en Lima
+  descripcion: >-
+    Agencia de marketing especializada en odontólogos y clínicas dentales en
+    Lima. Videos con guion e iluminación, estrategia de contenido, fotos
+    profesionales y análisis de resultados. Planes desde S/ 500 al mes.
 formulario:
-  web3forms_key: ""
-  asunto: "Nuevo contacto desde purpuramarketing.com"
-analitica:
-  google_analytics_id: ""
-  meta_pixel_id: ""
+  web3forms_key: 559ca84e-a020-47b8-808a-e85b761c4ebb
+  asunto: Nuevo contacto desde purpuramarketing.com
